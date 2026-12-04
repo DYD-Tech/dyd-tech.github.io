@@ -280,9 +280,7 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-und
   .home-nav .nav-browser { display: none; }
 }
 @media (max-width: 27rem) {
-  .home-masthead .brand,
   .home-nav .nav-contact { display: none; }
-  .home-nav { margin-inline: auto; }
 }
 
 /* ---------- 按钮 ---------- */
