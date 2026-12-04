@@ -1,4 +1,4 @@
-/* 懂一点实验室 · DYD Tech 全站样式。零构建、不下载字体、不用 JavaScript。
+/* 懂一点实验室 · DYD Tech 全站样式。零构建，使用本机字体。
    视觉语言来自 ref/stitch_ 那版设计：墨线分格 + 硬边偏移投影 + 荧光笔黄。
    原稿用 Tailwind CDN、Google Fonts 和 Material Symbols，这里全部换成了
    系统字体和内联 SVG，因为那些外链在国内加载不出来。 */
@@ -179,6 +179,110 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-und
   background: var(--ink);
   color: var(--paper);
   font-weight: 600;
+}
+
+/* ---------- 首页产品导航 ---------- */
+.home-masthead .pill { position: relative; }
+.home-masthead .brand .sub { color: var(--ink-2); }
+.home-nav { overflow: visible; }
+.home-nav > a,
+.products summary {
+  padding: 6px 12px;
+  font: 550 .75rem/1.75 var(--sans);
+}
+.home-nav > .nav-home[aria-current="page"],
+.home-nav > .nav-browser,
+.home-nav > .nav-contact,
+.products summary { font-weight: 500; }
+.home-nav > a:hover { background: var(--canvas); }
+.home-nav > a[aria-current="page"]:hover { background: var(--ink); }
+
+.products summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  color: var(--ink);
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.products summary::-webkit-details-marker { display: none; }
+.products summary svg { width: 14px; height: 14px; }
+.products summary:hover { background: var(--canvas); }
+.products[open] summary { background: var(--hi); color: #111; }
+.products[open] summary svg { transform: rotate(180deg); }
+
+.products-panel {
+  position: absolute;
+  inset: calc(100% + 10px) 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.1fr;
+  gap: 14px;
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow: auto;
+  padding: 20px;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--sh-md), var(--drop);
+}
+.product-group { min-width: 0; }
+.product-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 8px 10px;
+  border-bottom: 1px solid var(--hairline);
+  font: 500 .75rem/1.4 var(--sans);
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+.product-group h2::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border: 1px solid var(--ink);
+  background: var(--hi);
+}
+.product-group ul { margin: 0; padding: 0; list-style: none; }
+.product-group li + li { margin-top: 2px; }
+.product-group a,
+.product-group li span {
+  display: block;
+  padding: 9px 8px;
+  border-radius: 8px;
+  font: 550 .8125rem/1.35 var(--sans);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.product-group a { color: var(--ink); }
+.product-group a:lang(zh) { font-weight: 500; }
+.product-group a:hover,
+.product-group a:focus-visible { background: var(--canvas); }
+.product-group li span { color: var(--ink-3); }
+
+@media (max-width: 50rem) {
+  .home-masthead .brand .sub,
+  .home-nav .nav-secondary-app { display: none; }
+}
+@media (max-width: 42rem) {
+  .products-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+    padding: 14px;
+  }
+}
+@media (max-width: 36rem) {
+  .home-nav .nav-home,
+  .home-nav .nav-browser { display: none; }
+}
+@media (max-width: 27rem) {
+  .home-masthead .brand,
+  .home-nav .nav-contact { display: none; }
+  .home-nav { margin-inline: auto; }
 }
 
 /* ---------- 按钮 ---------- */
