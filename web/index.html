@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>懂一点实验室 · DYD Lab</title>
 <meta name="description" content="懂一点实验室（DYD Lab）：小而美的独立软件开发、技术原理拆解，以及关于数字生活秩序的极简随笔。主产品是极轻浏览器，支持 Windows 与 Android。">
+<link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://dydlab.com/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -81,9 +82,17 @@
 
 <main id="main">
 
-  <section class="center">
+  <section class="center hero-stage">
+    <div class="motif" aria-hidden="true">
+      <i class="m-frame m1"></i>
+      <i class="m-block m2"></i>
+      <i class="m-bar m3"></i>
+      <i class="m-frame m4 far"></i>
+      <i class="m-block m5"></i>
+      <i class="m-bar m6"></i>
+      <i class="m-block m7 far"></i>
+    </div>
     <div class="wrap wrap-narrow hero">
-      <span class="tag"><span class="dot"></span>懂一点实验室 · DYD Lab</span>
       <h1>保持轻盈的好奇心，<br><span class="hi">懂一点就够了。</span></h1>
       <p class="lede">小而美的独立软件开发、硬核技术原理拆解，以及关于数字生活秩序的极简随笔。</p>
       <div class="actions">
@@ -100,7 +109,7 @@
   <section class="band" id="divisions">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">01 / Divisions</span>
+        <span class="eyebrow">Divisions / 板块</span>
         <h2>三大核心探索板块</h2>
       </div>
       <div class="grid3">
@@ -162,11 +171,11 @@
           Flagship · 懂一点科技
         </span>
         <h2>极轻浏览器</h2>
-        <p class="quote hi">工具栏悬浮，滑动时收起，屏幕上只剩网页。</p>
-        <!-- 占位：毫秒级启动、极小极快这些数字还没实测，等你改文案时一起定 -->
-        <p>毫秒级启动，无干扰阅读排版与随手 Markdown 笔记。支持 Windows 与 Android，极小极快。</p>
+        <!-- 文案依据 browser.dydlab.com 中文版（?lang=zh），官网改版时同步 -->
+        <p class="quote"><span class="hi">极致轻快。</span>打通浏览、阅读、笔记与 AI 助手，让信息转化为知识。</p>
+        <p>无边框全屏浏览，网页占满整个视口；内置智能助手、阅读器与笔记、WebDAV 同步和文件互传。</p>
         <div class="actions">
-          <a class="btn btn-ink" href="https://browser.dydlab.com/">免费体验下载
+          <a class="btn btn-ink" href="https://browser.dydlab.com/">前往下载
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 20h15"/></svg>
           </a>
           <a class="btn btn-line" href="mailto:hello@dydlab.com?subject=%E6%9E%81%E8%BD%BB%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%9A%E5%88%B6%E5%92%A8%E8%AF%A2">企业 / 个人定制
@@ -175,25 +184,78 @@
         </div>
       </div>
 
-      <div class="panel mock">
-        <div class="mock-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="url">dydlab.com</span>
-          <span class="chip">Win &amp; Android</span>
-        </div>
-        <div class="mock-body">
-          <span class="toolbar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 4.5 12 11 19"/></svg>
-            <span class="addr">https://...</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>
-            <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14.5 6-6 6 6"/></svg>
-          </span>
-          <h4>纯净阅读，不被打扰</h4>
-          <p class="sub">滑下收起工具栏 · 零内存冗余 · Markdown 随手笔记</p>
-          <!-- 占位：这两个数值是设计稿里带的，没实测过 -->
-          <p class="stat">RAM &lt; 40MB · 冷启动 180ms · 点对点局域网互传</p>
-        </div>
-      </div>
+      <!-- 墨线示意图：坐标取自 browser.dydlab.com 的真实主页预览，
+           桌面版 desktop-home-preview 按 1024×640 截图量取，手机版 mobile-home-preview 按 360×800 量取。
+           两个子画布沿用各自的真实坐标系，只把配色换成墨线和荧光黄；真实界面改版时按同样方法重量。 -->
+      <figure class="showcase">
+        <svg class="sketch" viewBox="0 0 1400 900" role="img" aria-label="示意图：极轻浏览器的 Windows 版和 Android 版主页。Windows 版没有标题栏，网页铺满窗口，右侧边缘是一根竖向悬浮工具栏，主页中间是地址栏和快捷方式。Android 版主页是搜索框和快捷方式网格，底部是返回键、双功能地址栏和菜单键。">
+          <svg x="34" y="150" width="960" height="600" viewBox="0 0 1024 640">
+            <rect class="frame" x="0" y="0" width="1024" height="640" rx="12"/>
+            <!-- 地址栏 -->
+            <rect class="line" x="172" y="246" width="680" height="52" rx="26"/>
+            <rect class="ph" x="194" y="268" width="170" height="8" rx="4"/>
+            <!-- 快捷方式：第一行导航、游戏、阅读、笔记、Notion，第二行坚果云、LocalSend、添加 -->
+            <g class="tiles">
+              <rect class="line" x="204" y="335" width="52" height="52" rx="16"/><rect class="fill-ink" x="218" y="349" width="24" height="24" rx="6"/><rect class="ph" x="217" y="403" width="26" height="6" rx="3"/>
+              <rect class="line" x="345" y="335" width="52" height="52" rx="16"/><rect class="ico" x="359" y="349" width="24" height="24" rx="6"/><rect class="ph" x="358" y="403" width="26" height="6" rx="3"/>
+              <rect class="line" x="486" y="335" width="52" height="52" rx="16"/><rect class="ico" x="500" y="349" width="24" height="24" rx="6"/><rect class="ph" x="499" y="403" width="26" height="6" rx="3"/>
+              <rect class="line" x="627" y="335" width="52" height="52" rx="16"/><rect class="fill-hi" x="641" y="349" width="24" height="24" rx="6"/><rect class="ph" x="640" y="403" width="26" height="6" rx="3"/>
+              <rect class="line" x="768" y="335" width="52" height="52" rx="16"/><rect class="ico" x="782" y="349" width="24" height="24" rx="6"/><rect class="ph" x="774" y="403" width="40" height="6" rx="3"/>
+              <rect class="line" x="204" y="456" width="52" height="52" rx="16"/><rect class="ico" x="218" y="470" width="24" height="24" rx="6"/><rect class="ph" x="211" y="524" width="39" height="6" rx="3"/>
+              <rect class="line" x="345" y="456" width="52" height="52" rx="16"/><rect class="ico" x="359" y="470" width="24" height="24" rx="6"/><rect class="ph" x="342" y="524" width="58" height="6" rx="3"/>
+              <path class="stroke" d="M512 477v16M504 485h16"/>
+            </g>
+            <!-- 右侧悬浮工具栏：后退、刷新、标签页（当前）、新建；笔记、助手、侧栏、扩展、头像 -->
+            <rect class="line" x="983" y="64" width="36" height="550" rx="18"/>
+            <g class="stroke">
+              <path class="dim" d="M1007 79h-14M998 74l-5 5 5 5"/>
+              <path d="M1006.5 104.5a7 7 0 1 0 .5 5M1007 99v5.5h-5.5"/>
+              <rect class="fill-hi" x="987" y="127" width="26" height="26" rx="7"/>
+              <rect x="994" y="134" width="12" height="12" rx="2"/>
+              <path d="M1000 162v14M993 169h14"/>
+              <path d="M994 485l1.5-5 8-8 3.5 3.5-8 8z"/>
+              <rect x="994" y="500" width="12" height="11" rx="4"/><path d="M998 495.5v4.5M1002 495.5v4.5"/>
+              <rect x="993" y="529" width="14" height="10" rx="2"/><path d="M1003 529v10"/>
+              <rect x="994" y="556" width="12" height="12" rx="3"/>
+              <circle cx="1000" cy="593" r="14"/>
+            </g>
+          </svg>
+
+          <svg x="1030" y="72" width="340" height="755.6" viewBox="0 0 360 800">
+            <rect class="frame" x="0" y="0" width="360" height="800" rx="36"/>
+            <!-- 状态栏 -->
+            <text class="txt" x="24" y="33" font-size="15" font-weight="700">9:41</text>
+            <g class="fill-ink"><rect x="296" y="22" width="12" height="10" rx="1"/><rect x="312" y="22" width="9" height="10" rx="2"/><rect x="324" y="23" width="13" height="8" rx="2"/></g>
+            <!-- 标题、搜索框 -->
+            <text class="txt" x="180" y="318" font-size="28" font-weight="600" text-anchor="middle">极轻</text>
+            <rect class="line" x="28" y="343" width="304" height="52" rx="16"/>
+            <g class="stroke"><circle cx="51" cy="367" r="6"/><path d="M55.5 371.5l5 5"/><rect x="293" y="362" width="22" height="16" rx="4"/><circle cx="304" cy="370" r="4"/></g>
+            <rect class="ph" x="74" y="365" width="112" height="8" rx="4"/>
+            <!-- 快捷方式：导航、游戏、阅读、笔记 / Notion、坚果云、LocalSend、智能助手 -->
+            <g class="tiles">
+              <rect class="line" x="41" y="427" width="50" height="50" rx="16"/><rect class="fill-ink" x="54" y="440" width="24" height="24" rx="6"/><rect class="ph" x="53" y="490" width="26" height="6" rx="3"/>
+              <rect class="line" x="117" y="427" width="50" height="50" rx="16"/><rect class="ico" x="130" y="440" width="24" height="24" rx="6"/><rect class="ph" x="129" y="490" width="26" height="6" rx="3"/>
+              <rect class="line" x="193" y="427" width="50" height="50" rx="16"/><rect class="ico" x="206" y="440" width="24" height="24" rx="6"/><rect class="ph" x="205" y="490" width="26" height="6" rx="3"/>
+              <rect class="line" x="269" y="427" width="50" height="50" rx="16"/><rect class="fill-hi" x="282" y="440" width="24" height="24" rx="6"/><rect class="ph" x="281" y="490" width="26" height="6" rx="3"/>
+              <rect class="line" x="41" y="525" width="50" height="50" rx="16"/><rect class="ico" x="54" y="538" width="24" height="24" rx="6"/><rect class="ph" x="46" y="588" width="40" height="6" rx="3"/>
+              <rect class="line" x="117" y="525" width="50" height="50" rx="16"/><rect class="ico" x="130" y="538" width="24" height="24" rx="6"/><rect class="ph" x="122" y="588" width="39" height="6" rx="3"/>
+              <rect class="line" x="193" y="525" width="50" height="50" rx="16"/><rect class="ico" x="206" y="538" width="24" height="24" rx="6"/><rect class="ph" x="189" y="588" width="58" height="6" rx="3"/>
+              <rect class="line" x="269" y="525" width="50" height="50" rx="16"/><rect class="ico" x="282" y="538" width="24" height="24" rx="6"/><rect class="ph" x="268" y="588" width="52" height="6" rx="3"/>
+            </g>
+            <circle class="fill-ink" cx="174.5" cy="620.5" r="3.5"/><circle class="ph" cx="187" cy="620" r="3"/>
+            <!-- 底部：返回、双功能地址栏（左半边输网址，右半边看标签）、菜单 -->
+            <path class="stroke" d="M50 765l-8 8 8 8"/>
+            <rect class="line" x="90" y="756" width="180" height="35" rx="9"/>
+            <text class="txt" x="180" y="779" font-size="15" font-weight="600" text-anchor="middle">主页</text>
+            <circle class="line" cx="315" cy="773" r="13"/>
+            <text class="txt" x="315" y="778" font-size="14" font-weight="500" text-anchor="middle">6</text>
+          </svg>
+        </svg>
+        <figcaption class="sk-key">
+          <span><i class="k-rail"></i>Windows：右侧悬浮工具栏，网页满屏</span>
+          <span><i class="k-bar"></i>Android：底部长地址栏，左侧编辑网址，右侧查看标签页</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
