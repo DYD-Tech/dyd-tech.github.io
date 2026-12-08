@@ -266,6 +266,12 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-und
   border: 1px solid var(--ink);
   background: var(--hi);
 }
+/* 同一列里的第二个分组标题：样式相同，不要底部分割线 */
+.product-group .product-subhead {
+  margin-top: 14px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
 .product-group ul { margin: 0; padding: 0; list-style: none; }
 .product-group li + li { margin-top: 2px; }
 .product-group a,
