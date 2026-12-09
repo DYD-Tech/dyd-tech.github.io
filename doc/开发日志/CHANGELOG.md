@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-12-09
+
+- 新增主站 sitemap.xml 和 robots.txt。站点地图列出 dydlab.com 首页、Prism 棱镜导航、NES 游戏模拟器和美签照片编辑器，随现有 GitHub Pages 工作流从 web/ 发布。
+
 ## 2026-12-08
 
 - 「全部产品」应用分组在极轻浏览器下增加极轻笔记，链接到 https://note.dydlab.com/。顶栏直达入口把 Superlight Notion 换成极轻笔记；Superlight Notion 仍留在「全部产品」菜单里。
