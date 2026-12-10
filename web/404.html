@@ -6,14 +6,20 @@
 <title>没找到这个页面 · 懂一点实验室</title>
 <meta name="description" content="地址没有对应的页面。回首页，或者去看极轻浏览器。">
 <meta name="robots" content="noindex">
+<base href="/">
+<script>
+  if (location.protocol === "file:") {
+    document.querySelector("base").href = new URL("./", location.href).href;
+  }
+</script>
 <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main" onclick="this.href = location.href.split('#')[0] + '#main'">跳到正文</a>
 
-<header class="masthead">
+<header class="masthead home-masthead">
   <div class="pill">
     <a class="brand" href="index.html" aria-label="懂一点实验室 首页">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -24,10 +30,51 @@
       <span class="name">懂一点实验室</span>
       <span class="sub">· DYD Lab</span>
     </a>
-    <nav class="nav" aria-label="站内导航">
-      <a href="index.html">首页</a>
-      <a href="https://dydlab.com/superlight-browser/">极轻浏览器</a>
-      <a href="index.html#contact">联系我们</a>
+    <nav class="nav home-nav" aria-label="主导航">
+      <a class="nav-home" href="index.html">首页</a>
+      <a class="nav-browser" href="https://browser.dydlab.com/">极轻浏览器</a>
+      <a class="nav-secondary-app" href="https://note.dydlab.com/">极轻笔记</a>
+      <a class="nav-secondary-app" href="https://scholarnet.pages.dev/">ScholarNet</a>
+      <details class="products">
+        <summary>
+          全部产品
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="products-panel">
+          <div class="product-group">
+            <h2>网站</h2>
+            <ul>
+              <li><a href="https://dydlab.com/nav/">Prism 棱镜导航</a></li>
+              <li><a href="https://game.dydlab.com/">听香水榭</a></li>
+              <li><a href="https://dydlab.com/visa-photo-editor/">美签照片编辑器</a></li>
+            </ul>
+          </div>
+          <div class="product-group">
+            <h2>应用</h2>
+            <ul>
+              <li><a href="https://browser.dydlab.com/">极轻浏览器</a></li>
+              <li><a href="https://note.dydlab.com/">极轻笔记</a></li>
+              <li><a lang="en" href="https://slnot.pages.dev/">Superlight Notion</a></li>
+              <li><a lang="en" href="https://scholarnet.pages.dev/">ScholarNet</a></li>
+              <li><a href="https://browser.dydlab.com/extension.html">极轻视频触控手势</a></li>
+            </ul>
+          </div>
+          <div class="product-group">
+            <h2>游戏</h2>
+            <ul>
+              <li><a href="https://dydlab.com/nes-console/">Nes 游戏模拟器</a></li>
+            </ul>
+          </div>
+          <div class="product-group">
+            <h2>开发</h2>
+            <ul>
+              <li><a lang="en" href="https://github.com/DYD-Tech/superlight-uma">Superlight UMA</a></li>
+              <li><span>superlight-cms</span></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <a class="nav-contact" href="index.html#contact">联系我们</a>
     </nav>
   </div>
 </header>
@@ -35,7 +82,7 @@
 <main id="main">
   <section class="center">
     <div class="wrap wrap-narrow lost">
-      <p class="code">404</p>
+      <p class="code" aria-hidden="true">404</p>
       <div class="panel mock" style="width:100%">
         <div class="mock-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -43,28 +90,64 @@
           <span class="chip">404</span>
         </div>
         <div class="mock-body short">
-          <h4>链接可能写错了</h4>
+          <h1 class="lost-title">链接可能写错了</h1>
           <p class="sub">页面不在这儿，但首页和极轻浏览器都还在。</p>
         </div>
       </div>
       <div class="actions">
         <a class="btn btn-ink" href="index.html">回首页</a>
-        <a class="btn btn-line" href="https://dydlab.com/superlight-browser/">看极轻浏览器</a>
+        <a class="btn btn-line" href="https://browser.dydlab.com/">看极轻浏览器</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-line">
-    <span class="copy">© 2026 DYD Lab. 保持好奇，每天懂一点。</span>
-    <nav aria-label="页脚导航">
-      <a href="index.html">首页</a>
-      <a href="index.html#divisions">板块</a>
-      <a href="index.html#contact">联络</a>
+<footer class="site-foot home-foot">
+  <div class="wrap">
+    <div class="foot-identity">
+      <h2>
+        <a href="https://dydlab.com/">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          懂一点实验室
+        </a>
+      </h2>
+      <p class="foot-copyright" lang="en">© 2026 DYD Lab. <span>All rights reserved.</span></p>
+    </div>
+    <nav class="foot-products" aria-label="作品链接">
+      <div class="foot-group">
+        <h2>网站</h2>
+        <ul>
+          <li><a href="https://dydlab.com/nav/">Prism 棱镜导航</a></li>
+          <li><a href="https://game.dydlab.com/">听香水榭</a></li>
+          <li><a href="https://dydlab.com/visa-photo-editor/">美签照片编辑器</a></li>
+        </ul>
+      </div>
+      <div class="foot-group">
+        <h2>应用</h2>
+        <ul>
+          <li><a href="https://browser.dydlab.com/">极轻浏览器</a></li>
+          <li><a href="https://note.dydlab.com/">极轻笔记</a></li>
+          <li><a lang="en" href="https://slnot.pages.dev/">Superlight Notion</a></li>
+          <li><a lang="en" href="https://scholarnet.pages.dev/">ScholarNet</a></li>
+          <li><a href="https://browser.dydlab.com/extension.html">极轻视频触控手势</a></li>
+        </ul>
+      </div>
+      <div class="foot-group">
+        <h2>游戏</h2>
+        <ul>
+          <li><a href="https://dydlab.com/nes-console/">NES 游戏模拟器</a></li>
+        </ul>
+      </div>
+      <div class="foot-group">
+        <h2>开发</h2>
+        <ul>
+          <li><a lang="en" href="https://github.com/DYD-Tech/superlight-uma">Superlight UMA</a></li>
+        </ul>
+      </div>
     </nav>
   </div>
 </footer>
 
+<script src="assets/products.js" defer></script>
 </body>
 </html>
